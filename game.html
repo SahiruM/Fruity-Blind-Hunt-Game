@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play</title>
+  <link rel="stylesheet" href="gameStyles.css" />
+  <!-- ADD THIS VEX -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+
+</head>
+<body>
+  <div class="game-container">
+    <div class="info-bar">
+      <div class="info-left">
+        <h3 id="guess-title">START THE HUNT </h3>
+        <p>Round: <span id="round">1</span></p>
+      </div>
+    </div>
+
+    <!-- Apple grid -->
+    <div class="apple-grid" id="apple-grid">
+      <!-- Apples will be generated dynamically -->
+    </div>
+
+    <div id="message-box" class="message-box"></div>
+
+    <footer>Version <span id="version">v1.0</span></footer>
+  </div>
+
+  <script src="gamescript.js"></script>
+
+</body>
+</html>

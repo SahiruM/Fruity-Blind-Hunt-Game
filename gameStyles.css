@@ -1,0 +1,155 @@
+body {
+      margin: 0;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  z-index: 0;
+}
+
+    .game-container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      width: 600px;
+      max-width: 90%;
+      text-align: center;
+      color: #ffffff;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+
+    .info-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .info-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.4;
+    }
+
+    .info-left h3 {
+      all: unset;
+      display: block;
+      font-size: 2.5rem;
+      color: #ff8c66;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .info-left p {
+      margin: 0;
+      font-size: 1.8rem;
+      color: #ffcc99;
+    }
+
+    /* Apple grid with dynamic sizing */
+    .apple-grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 30px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+    }
+
+    .apple-slot {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      transition: transform 0.3s ease;
+    }
+
+    .apple-slot:hover {
+      transform: scale(1.05);
+    }
+
+    /* Apples with enhanced visuals */
+    .apple {
+      background-image: url('https://thumbs.dreamstime.com/b/vector-flat-apple-icon-isolated-white-background-fresh-fruit-illustration-simple-minimalistic-healthy-food-red-juicy-166294358.jpg');
+      background-size: cover;
+      background-position: center;
+      width: 85%;
+      height: 85%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.3s ease, filter 0.3s ease;
+      filter: drop-shadow(0 4px 12px rgba(255, 107, 107, 0.6));
+    }
+
+    .apple:hover {
+      transform: scale(1.15) rotate(5deg);
+      filter: drop-shadow(0 6px 16px rgba(255, 107, 107, 0.8));
+    }
+
+    /* Message box with subtle glow */
+    .message-box {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #ffcc99;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Footer with subtle styling */
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #cccccc;
+      opacity: 0.7;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .game-container {
+        padding: 20px;
+        width: 90%;
+      }
+
+      .info-left h3 {
+        font-size: 2rem;
+      }
+
+      .info-left p {
+        font-size: 1.5rem;
+      }
+
+      .apple-grid {
+        gap: 8px;
+      }
+
+      .apple {
+        font-size: 1.2rem;
+      }
+    }
+
