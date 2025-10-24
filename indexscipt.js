@@ -1,4 +1,4 @@
-const particleCount = 100;
+const particleCount = 200;
 for (let i = 0; i < particleCount; i++) {
   const p = document.createElement('div');
   p.className = 'particle';
@@ -23,9 +23,9 @@ for (let i = 0; i < appleCount; i++) {
   }
   apple.x = apple.baseX;
   apple.y = apple.baseY;
-  apple.speed = 1 + Math.random() * 2;
+  apple.speed = 1 + Math.random() * 0.1;
   apple.floatRadius = 10 + Math.random() * 20;
-  apple.floatSpeed = 0.02 + Math.random() * 0.02;
+  apple.floatSpeed = 0.02 + Math.random() * 0.0;
   apple.floatAngle = Math.random() * Math.PI * 2;
   const size = 100 + Math.random() * 50;
   apple.style.width = size + 'px';
