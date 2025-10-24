@@ -6,6 +6,15 @@ body {
   position: relative;
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
 }
+@font-face {
+  font-family: 'The Hepcat';
+  src: url('assets/TheHepcat.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Hauntmark Regular';
+  src: url('assets/hauntmark.regular.ttf') format('truetype');
+}
 
 body::before {
   content: "";
