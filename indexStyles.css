@@ -7,6 +7,8 @@ html,body {
   position: relative;
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
   touch-action: none; 
+
+
 }
 
 /* ====== CUSTOM FONTS ====== */
@@ -26,17 +28,33 @@ body::before {
   position: absolute;
   inset: 0;
   background-color: rgba(0, 0, 0, 0.5);
-  filter: grayscale(100%);
   pointer-events: none;
   z-index: 0;
+}
+.game-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+   gap: clamp(1.5rem, 5vw, 3rem); /* controls consistent spacing */
+  z-index: 9999;
+}
+
+.game-title,
+.play-button {
+  position: static; /* remove old absolute positioning */
+  transform: none;
 }
 
 /* ====== GAME TITLE ====== */
 .game-title {
   position: absolute;
-  top: clamp(15%, 20vw, 30%);
   left: 50%;
-  transform: translateX(-50%);
+  top: 50%; /* optional reference point */
+  transform: translate(-50%, -30vh); /* combine X and Y translation */
   text-align: center;
   font-family: 'The Hepcat', sans-serif;
   letter-spacing: clamp(1.5px, 0.5vw, 4px);
@@ -47,6 +65,7 @@ body::before {
   font-size: clamp(1.5rem, 5vw, 4rem);
   z-index: 15;
   padding: 0 10px;
+    margin-bottom: 0; /* optional: fine-tune */
 }
 
 /* ====== BUTTONS ====== */
@@ -149,6 +168,7 @@ body::before {
   animation: particleFloat linear infinite;
   z-index: 5;
 }
+
 
 @keyframes particleFloat {
   0% { transform: translateY(100vh); opacity: 0; }

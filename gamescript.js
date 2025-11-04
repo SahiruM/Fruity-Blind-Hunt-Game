@@ -400,9 +400,70 @@ messageBox.style.display = "none";
     }
   }
 
-  
+  // === ACHIEVEMENTS ===
+  const achievementDefs = {
+    first_guess: { name: "First Guess", desc: "Make your first correct guess" },
+    combo_king: { name: "Combo King", desc: "Reach a 5x combo" },
+    quiz_master: { name: "Quiz Master", desc: "Solve a Banana Quiz" },
+    round_clear: { name: "Round Survivor", desc: "Complete a round" },
+    perfect_round: { name: "Flawless", desc: "No wrong guesses in a round" }
+  };
 
-  
+  function unlockAchievement(id) {
+    let unlocked = JSON.parse(localStorage.getItem("fruit_achievements") || "{}");
+    if (!unlocked[id]) {
+      unlocked[id] = true;
+      localStorage.setItem("fruit_achievements", JSON.stringify(unlocked));
+      // 🔸 Visual popup for achievements (enhanced like Steam)
+      const popup = document.createElement("div");
+      popup.className = "achievement-popup";
+      popup.textContent = `${achievementDefs[id].name}! - ${achievementDefs[id].desc}`;
+      document.body.appendChild(popup);
+      setTimeout(() => popup.remove(), 3000);
+      // Add to list with animation
+      const achDiv = document.createElement("div");
+      achDiv.textContent = `${achievementDefs[id].name}: ${achievementDefs[id].desc}`;
+      achDiv.classList.add("unlocked");
+      achievementsList.appendChild(achDiv);
+      setTimeout(() => achDiv.style.transform = 'scale(1)', 100);
+    }
+  }
+
+  function loadAchievements() {
+    const unlocked = JSON.parse(localStorage.getItem("fruit_achievements") || "{}");
+    achievementsList.innerHTML = "";
+    Object.keys(achievementDefs).forEach(id => {
+      const achDiv = document.createElement("div");
+      achDiv.textContent = `${achievementDefs[id].name}: ${achievementDefs[id].desc}`;
+      if (unlocked[id]) achDiv.classList.add("unlocked");
+      achievementsList.appendChild(achDiv);
+    });
+  }
+
+  // === LEADERBOARD ===
+  function saveHighScore(newScore) {
+    let highScores = JSON.parse(localStorage.getItem("fruit_highscores") || "[]");
+    highScores.push({ name: "Player", score: newScore, date: new Date().toLocaleDateString() });
+    highScores.sort((a, b) => b.score - a.score);
+    highScores = highScores.slice(0, 10);
+    localStorage.setItem("fruit_highscores", JSON.stringify(highScores));
+    loadLeaderboard();
+  }
+
+  function loadLeaderboard() {
+    const highScores = JSON.parse(localStorage.getItem("fruit_highscores") || "[]");
+    leaderboardList.innerHTML = "";
+    highScores.forEach((entry, index) => {
+      const li = document.createElement("li");
+      li.textContent = `${index + 1}. ${entry.name} - ${entry.score} pts (${entry.date})`;
+      leaderboardList.appendChild(li);
+    });
+    if (highScores.length === 0) {
+      const li = document.createElement("li");
+      li.textContent = "No scores yet!";
+      leaderboardList.appendChild(li);
+    }
+  }
 
   // === TAB SWITCHING ===
   const tabs = document.querySelectorAll('.tab');
@@ -415,8 +476,29 @@ messageBox.style.display = "none";
     });
   });
 
-  
- 
+  // === SETTINGS ===
+  shareRoomBtn.onclick = () => {
+    const link = `${location.origin}${location.pathname}?room=${roomId}`;
+    navigator.clipboard.writeText(link).then(() => {
+      Swal.fire('Room Link Copied!', link, 'success');
+    });
+  };
+
+  soundToggleBtn.onclick = () => {
+    soundEnabled = !soundEnabled;
+    soundToggleBtn.textContent = `Sound ${soundEnabled ? 'On' : 'Off'}`;
+  };
+
+  darkModeToggleBtn.onclick = () => {
+    document.body.classList.toggle('light-theme');
+    // Add light theme CSS if needed
+    if (document.body.classList.contains('light-theme')) {
+      document.body.style.background = 'linear-gradient(135deg, #f0f0f0 0%, #d9d9d9 100%)';
+      // Adjust other colors as needed
+    } else {
+      document.body.style.background = 'linear-gradient(135deg,#1a1a2e 0%,#16213e 100%)';
+    }
+  };
 
   // === INIT ===
   roundLabel.textContent = currentRound;
