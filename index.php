@@ -21,8 +21,8 @@
   </div>
 
   <div class="top-buttons">
-   <button class="button top-button" onclick="window.location.href='login.html'"><span>!</span></button>
-<button class="button top-button" onclick="window.location.href='login.html'"><span>Hey SMEJI</span></button>
+   <button class="button top-button" onclick="window.location.href='login.php'"><span>!</span></button>
+<button class="button top-button" onclick="window.location.href='login.php'"><span>Login</span></button>
 
   </div>
 
