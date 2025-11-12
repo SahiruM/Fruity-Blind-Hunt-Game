@@ -1,18 +1,27 @@
 <?php
 session_start();
 require 'connection.php';
+
+$error = '';
+if (isset($_SESSION['login_error'])) {
+    $error = $_SESSION['login_error'];
+    unset($_SESSION['login_error']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - Your Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&family=Poppins:wght@300;400;500&family=Montserrat:wght@300;400;500&family=Lora:wght@400;700&family=Raleway:wght@300;400;500&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/auth.css">
+
+  <!-- External Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&family=Poppins:wght@300;400;500&family=Montserrat:wght@300;400;500&family=Lora:wght@400;700&family=Raleway:wght@300;400;500&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="auth.css">
 </head>
 <body>
   <div id="page-loader">
@@ -28,17 +37,19 @@ require 'connection.php';
     <div class="title">LOGIN</div>
 
     <?php if (!empty($error)): ?>
-      <p style="color:#ff5555;margin-bottom:15px;"><?php echo htmlspecialchars($error); ?></p>
+      <p style="color:#ff5555; margin-bottom:15px; text-align:center;">
+        <?php echo htmlspecialchars($error); ?>
+      </p>
     <?php endif; ?>
 
     <form id="loginForm" method="POST">
       <div class="input-group">
-        <input type="text" name="username" id="username" required>
+        <input type="text" name="username" id="username" required autocomplete="username">
         <label for="username">USERNAME</label>
       </div>
 
       <div class="input-group">
-        <input type="password" name="password" id="password" required>
+        <input type="password" name="password" id="password" required autocomplete="current-password">
         <label for="password">PASSWORD</label>
         <img src="assets/eye-closed.png" alt="Show Password" class="eye-icon" id="toggleEye" onclick="togglePassword()">
       </div>
@@ -56,12 +67,7 @@ require 'connection.php';
   </div>
 
   <script>
-    // Hide loader when page fully loads
-    window.addEventListener('load', () => {
-      document.getElementById('page-loader').style.display = 'none';
-    });
-
-    // Generate floating particles
+    // ============== PARTICLES ==============
     const particleCount = 300;
     function createParticles() {
       // Remove old particles on refresh
@@ -72,8 +78,7 @@ require 'connection.php';
         p.className = 'particle';
         p.style.left = `${Math.random() * 100}vw`;
         p.style.width = p.style.height = `${5 + Math.random() * 4}px`;
-        // Fixed opacity (was 1-4 → invalid, now 0.3-0.8)
-        p.style.background = `rgba(255, 107, 107, ${0.3 + Math.random() * 0.5})`;
+        p.style.background = `rgba(255, 107, 107, ${0.3 + Math.random() * 0.4})`;
         p.style.animationDuration = `${10 + Math.random() * 15}s`;
         p.style.animationDelay = `${Math.random() * 5}s`;
         document.body.appendChild(p);
@@ -81,18 +86,20 @@ require 'connection.php';
     }
     createParticles();
 
-    // Toggle password visibility
+    // ============== TOGGLE PASSWORD ==============
     function togglePassword() {
       const passField = document.getElementById('password');
       const toggleEye = document.getElementById('toggleEye');
       const isPassword = passField.type === 'password';
+
       passField.type = isPassword ? 'text' : 'password';
-      toggleEye.src = isPassword ? 'assets/eye-open.png' : 'assets/eye-closed.png';
+      toggleEye.src = isPassword ? 'css/assets/eye-open.png' : 'css/assets/eye-closed.png';
+
       toggleEye.classList.add('flash');
       setTimeout(() => toggleEye.classList.remove('flash'), 400);
     }
 
-    // Form submit handler
+    // ============== FORM SUBMISSION ==============
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
 
@@ -104,21 +111,20 @@ require 'connection.php';
           body: formData
         });
 
-        const text = await response.text();   // ← only once!
+        const text = await response.text();
 
         if (text.trim() === 'done') {
-          // ---------- SUCCESS ----------
-          // Confetti burst
+          // ---------- SUCCESS: Confetti + Custom SweetAlert ----------
           const end = Date.now() + 2 * 1000;
           (function frame() {
             confetti({
-              particleCount: 8,
+              particleCount: 5,
               angle: 60,
               spread: 55,
               origin: { x: 0 }
             });
             confetti({
-              particleCount: 8,
+              particleCount: 5,
               angle: 120,
               spread: 55,
               origin: { x: 1 }
@@ -126,53 +132,42 @@ require 'connection.php';
             if (Date.now() < end) requestAnimationFrame(frame);
           }());
 
-          Swal.fire({
-            icon: 'success',
-            title: 'Welcome back!',
-            text: 'You are now logged in.',
-            allowOutsideClick: false,
-            allowEscapeKey: false,
-            showConfirmButton: false,   // we create custom buttons
-            customClass: {
-              popup: 'animated zoomIn'
-            },
-            didOpen: () => {
-              const actions = Swal.getActions();
+Swal.fire({
+  position: 'top',
+  icon: 'success',
+  title: 'Welcome back!',
+  showConfirmButton: false,
+  timer: 2000, 
+  timerProgressBar: true,
+  toast: true,
+  customClass: {
+    popup: 'custom-toast'
+  },
+  didClose: () => {
+    // Redirect after the alert disappears
+    window.location.href = 'index.php';
+  }
+});
 
-              // Home button
-              const homeBtn = document.createElement('button');
-              homeBtn.type = 'button';
-              homeBtn.className = 'swal2-confirm swal2-styled';
-              homeBtn.innerHTML = 'Home';
-              homeBtn.style.marginRight = '15px';
-              homeBtn.onclick = () => window.location.href = 'index.php';
-
-              // Play button
-              const playBtn = document.createElement('button');
-              playBtn.type = 'button';
-              playBtn.className = 'swal2-confirm swal2-styled';
-              playBtn.innerHTML = 'Play';
-              playBtn.style.backgroundColor = '#ff6b6b';
-              playBtn.onclick = () => window.location.href = 'xx.php';
-
-              actions.appendChild(homeBtn);
-              actions.appendChild(playBtn);
-            }
-          });
 
         } else {
           // ---------- ERROR ----------
           Swal.fire({
-            icon: 'error',
-            title: 'Oops...',
-            text: text.trim() || 'Invalid username or password.'
+            position: 'top',
+              timer: 2000, 
+            timerProgressBar: true,
+          toast: true,
+            title: 'Invalid username or password.',
+            customClass: {
+         popup: 'custom-toast'
+  }
           });
         }
       } catch (err) {
         Swal.fire({
           icon: 'error',
-          title: 'Network error',
-          text: err.message
+          title: 'Network Error',
+          text: 'Please check your connection and try again.'
         });
       }
     });

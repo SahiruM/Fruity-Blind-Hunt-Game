@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'connection.php'; // make sure this defines $pdo = new PDO(...)
+require 'connection.php'; 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['username'] = $user['username'];
-            echo "done"; // this is what your JS checks
+            echo "done"; 
         }
     } else {
         echo "Invalid credentials.";

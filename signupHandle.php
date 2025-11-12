@@ -9,8 +9,7 @@ require 'PHPMailer/src/PHPMailer.php';
 require 'PHPMailer/src/SMTP.php';
 require 'PHPMailer/src/Exception.php';
 
-// ===== FUNCTION: SEND OTP =====
-// ===== FUNCTION: SEND OTP =====
+
 function sendOtp(string $email, string $otp): bool {
     $mail = new PHPMailer(true);
     try {
@@ -18,7 +17,7 @@ function sendOtp(string $email, string $otp): bool {
         $mail->Host       = 'smtp.gmail.com';
         $mail->SMTPAuth   = true;
         $mail->Username   = 'sahirumejitha123@gmail.com';
-        $mail->Password   = 'lgiollwxeibczgda';  // ← PUT YOUR FRESH 16-DIGIT ONE (no spaces)
+        $mail->Password   = 'lgiollwxeibczgda';  
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 

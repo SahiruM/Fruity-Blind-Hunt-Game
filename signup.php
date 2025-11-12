@@ -53,7 +53,7 @@ function togglePassword() {
   const eye = document.getElementById('toggleEye');
   const isHidden = passField.type === 'password';
   passField.type = isHidden ? 'text' : 'password';
-  eye.src = isHidden ? 'assets/eye-open.png' : 'assets/eye-closed.png';
+  eye.src = isHidden ? 'css/assets/eye-open.png' : 'css/assets/eye-closed.png';
 }
 
 document.getElementById('signupForm').addEventListener('submit', async function(e) {
