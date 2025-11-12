@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'conenction.php';
+require 'connection.php';
 
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;

@@ -51,7 +51,7 @@ if (isset($_SESSION['login_error'])) {
       <div class="input-group">
         <input type="password" name="password" id="password" required autocomplete="current-password">
         <label for="password">PASSWORD</label>
-        <img src="assets/eye-closed.png" alt="Show Password" class="eye-icon" id="toggleEye" onclick="togglePassword()">
+        <img src="css/assets/eye-closed.png" alt="Show Password" class="eye-icon" id="toggleEye" onclick="togglePassword()">
       </div>
 
       <button type="submit">ENTER</button>

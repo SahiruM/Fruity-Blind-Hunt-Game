@@ -31,7 +31,7 @@
       <div class="input-group">
         <input type="password" name="password" id="password" required>
         <label>PASSWORD</label>
-        <img src="assets/eye-closed.png" alt="Show Password" class="eye-icon" id="toggleEye" onclick="togglePassword()">
+        <img src="css/assets/eye-closed.png" alt="Show Password" class="eye-icon" id="toggleEye" onclick="togglePassword()">
       </div>
 
       <div class="input-group">
