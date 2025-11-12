@@ -81,81 +81,65 @@ function animate() {
   requestAnimationFrame(animate);
 }
 animate();
-/* --------------------------------------------------------------
-   Web Audio API – wood-knock (no external file needed)
-   -------------------------------------------------------------- */
-let audioCtx = null;
-let contextUnlocked = false;
 
-function unlockAudioContext() {
-  if (contextUnlocked) return;
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  // tiny silent buffer to force the context to start
-  const silent = audioCtx.createBuffer(1, 1, 22050);
-  const src = audioCtx.createBufferSource();
-  src.buffer = silent;
-  src.connect(audioCtx.destination);
-  src.start(0);
-  contextUnlocked = true;
-}
 
-function playKnock() {
-  if (!audioCtx) unlockAudioContext();
+// SOUNDS
+document.addEventListener("DOMContentLoaded", () => {
+    const bgMusic = document.getElementById('bg-music');
+    bgMusic.volume = 0.3;
+    bgMusic.play().catch(() => {
+        document.body.addEventListener('click', () => bgMusic.play(), { once: true });
+    });
 
-  const now = audioCtx.currentTime;
+    const musicToggle = document.getElementById('music-toggle');
+    const musicIcon = document.getElementById('music-icon');
+    let musicPlaying = true;
 
-  // 1. White-noise source
-  const bufferSize = 4096;
-  const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-  const data = noiseBuffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+    musicToggle.addEventListener('click', () => {
+        if (musicPlaying) {
+            bgMusic.pause();
+            musicIcon.src = 'css/assets/mute.png';
+        } else {
+            bgMusic.play();
+            musicIcon.src = 'css/assets/unmute.png';
+        }
+        musicPlaying = !musicPlaying;
+    });
+});
 
-  const noise = audioCtx.createBufferSource();
-  noise.buffer = noiseBuffer;
+document.addEventListener("DOMContentLoaded", () => {
 
-  // 2. Band-pass filter → “wooden” tone
-  const filter = audioCtx.createBiquadFilter();
-  filter.type = 'bandpass';
-  filter.frequency.setValueAtTime(600, now);
-  filter.Q.setValueAtTime(0.8, now);
+  const playButton = document.querySelector('.play-button');
+  
 
-  // 3. Gain envelope
-  const gain = audioCtx.createGain();
-  gain.gain.setValueAtTime(0, now);
-  gain.gain.linearRampToValueAtTime(1, now + 0.005);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+  const hoverSound = new Audio('assets/hover-sound.wav');
+  const clickSound = new Audio('assets/play-button-hover.wav');
+  
 
-  noise.connect(filter);
-  filter.connect(gain);
-  gain.connect(audioCtx.destination);
+  hoverSound.volume = 0.5;
+  clickSound.volume = 0.7;
 
-  noise.start(now);
-  noise.stop(now + 0.12);
-}
 
-/* ------------------- Hook the button (HOVER) ------------------- */
-document.addEventListener('DOMContentLoaded', () => {
-  const playBtn = document.querySelector('.play-button');
-  if (!playBtn) {
-    console.error('Play button not found – check the selector.');
-    return;
-  }
-
-  // Play knock on **mouse enter** (hover)
-  playBtn.addEventListener('mouseenter', () => {
-    unlockAudioContext();   // first hover unlocks the context
-    playKnock();
+  playButton.addEventListener('mouseenter', () => {
+    hoverSound.currentTime = 0; 
+    hoverSound.play().catch(() => {}); 
   });
 
-  // Optional: play again on **touch start** for mobile
-  playBtn.addEventListener('touchstart', (e) => {
-    e.preventDefault();     // prevent click navigation on mobile
-    unlockAudioContext();
-    playKnock();
-  });
 
-  // Keep original navigation on click
-  playBtn.addEventListener('click', (e) => {
-    // navigation is handled by the <a> tag, nothing else needed
+  playButton.addEventListener('click', (e) => {
+    e.preventDefault(); 
+    clickSound.currentTime = 0;
+    clickSound.play().catch(() => {}).then(() => {
+
+      setTimeout(() => {
+        window.location.href = playButton.href;
+      }, 200); 
+    });
   });
 });
+
+
+
+
+
+
