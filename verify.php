@@ -37,11 +37,118 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <title>Verify OTP</title>
   <style>
-    body{background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;justify-content:center;align-items:center;height:100vh;margin:0;font-family:sans-serif;color:#fff;}
-    .box{background:rgba(15,15,25,.9);padding:40px;border-radius:20px;border:2px solid #cc5200;max-width:360px;width:100%;text-align:center;}
-    input{width:100%;padding:12px;margin:10px 0;font-size:1.2rem;background:transparent;border:none;border-bottom:2px solid #ff7518;color:#fff;outline:none;}
-    button{padding:12px;background:#9b6b3e;border:3px solid #4b2a09;border-radius:20px;color:#000;cursor:pointer;width:100%;margin-top:15px;}
-    .error{color:#ff5555;margin:10px 0;}
+body {
+  background: linear-gradient(135deg, #0a0a1a, #1a0033);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 198, 255, 0.15), rgba(255, 0, 128, 0.1));
+  pointer-events: none;
+  z-index: -1;
+}
+
+.box {
+  background: rgba(15, 15, 25, 0.95);
+  padding: 40px;
+  border-radius: 20px;
+  border: 2px solid #00c6ff;
+  max-width: 360px;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 198, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 198, 255, 0.3);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  font-size: 1.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-bottom: 2px solid #00c6ff;
+  color: #fff;
+  outline: none;
+  border-radius: 8px 8px 0 0;
+  transition: all 0.3s ease;
+  font-family: 'Poppins', sans-serif;
+}
+
+input:focus {
+  background: rgba(255, 255, 255, 0.2);
+  border-bottom-color: #ff0080;
+  box-shadow: 0 0 10px rgba(0, 198, 255, 0.5);
+}
+
+input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+button {
+  padding: 14px;
+  background: linear-gradient(135deg, #00c6ff, #ff0080);
+  border: 2px solid #00c6ff;
+  border-radius: 30px;
+  color: white;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 198, 255, 0.4);
+  font-family: 'Poppins', sans-serif;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #ff0080, #00c6ff);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 0, 128, 0.5);
+  border-color: #ff0080;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.error {
+  color: #ff6b9d;
+  margin: 12px 0;
+  font-size: 0.95rem;
+  text-shadow: 0 0 8px rgba(255, 107, 157, 0.5);
+  font-weight: 500;
+}
+
+/* Optional: Add subtle animation on load */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.box {
+  animation: fadeIn 0.6s ease-out;
+}
   </style>
 </head>
 <body>

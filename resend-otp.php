@@ -26,6 +26,48 @@ if (sendOtp($email, $otp)) {
 } else {
     $msg = "Failed to resend OTP.";
 }
+function sendOtp(string $email, string $otp): bool {
+    $mail = new PHPMailer(true);
+    try {
+        $mail->isSMTP();
+        $mail->Host       = 'smtp.gmail.com';
+        $mail->SMTPAuth   = true;
+        $mail->Username   = 'sahirumejitha123@gmail.com';
+        $mail->Password   = 'lgiollwxeibczgda';  
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port       = 587;
+
+        // Fix for old PHP/OpenSSL or strict hosts
+        $mail->SMTPOptions = array(
+            'ssl' => array(
+                'verify_peer' => false,
+                'verify_peer_name' => false,
+                'allow_self_signed' => true
+            )
+        );
+
+        $mail->setFrom('sahirumejitha123@gmail.com', 'Fruity Blind Hunt');
+        $mail->addAddress($email);
+
+        $mail->isHTML(true);
+        $mail->Subject = "Verify Your Email - OTP: $otp";
+        $mail->Body    = "
+            <h2>Welcome to <span style='color:#ff7518;'>Fruity Blind Hunt</span>!</h2>
+            <p>Your verification code is:</p>
+            <h1 style='color:#ff7518; letter-spacing:8px; font-family:monospace;'>$otp</h1>
+            <p><small>It expires in <b>10 minutes</b>.</small></p>
+            <hr>
+            <p>If you didn't request this, ignore this email.</p>
+        ";
+        $mail->AltBody = "Your OTP: $otp (expires in 10 mins)";
+
+        $mail->send();
+        return true;
+    } catch (Exception $e) {
+        error_log("PHPMailer Error: " . $mail->ErrorInfo);
+        return false;
+    }
+}
 
 ?>
 <!DOCTYPE html>
@@ -33,4 +75,8 @@ if (sendOtp($email, $otp)) {
 <body>
   <h2><?php echo $msg; ?></h2>
   <p><a href="verify.php" style="color:#ff7518;">← Back to Verify</a></p>
+
+  <script>
+    
+  </script>
 </body></html>

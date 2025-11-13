@@ -354,7 +354,7 @@ body::before {
   padding: 8px 16px !important;
   border: 1px solid rgba(255,255,255,0.3) !important;
   border-radius: 12px !important;
-  background: rgba(255,255,255,0.15) !important;
+  background: rgb(255, 255, 255) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
   box-shadow: 0 0 20px rgba(255,255,255,0.15) !important;
@@ -364,7 +364,7 @@ body::before {
 .custom-toast .swal2-title {
   font-size: 1rem !important;
   font-weight: 500 !important;
-  color: #ffffff !important;
+  color: #000000 !important;
 }
 
 /* Popup */
@@ -372,19 +372,19 @@ body::before {
   width: 340px !important;
   padding: 20px !important;
   border-radius: 16px !important;
-  background: rgba(255,255,255,0.15);
+  background: rgb(255, 255, 255);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  color: #fff;
+  color: #000000;
   box-shadow: 0 8px 20px rgba(255,255,255,0.1);
   text-align: center;
 }
-.custom-title { font-size: 1.4rem; font-weight: 600; margin-bottom: 10px; color: #fff; }
-.custom-text { font-size: 1rem; color: #ddd; margin-bottom: 15px; }
+.custom-title { font-size: 1.4rem; font-weight: 600; margin-bottom: 10px; color: #000000; }
+.custom-text { font-size: 1rem; color: #000000; margin-bottom: 15px; }
 
 .custom-button {
-  background: rgba(255,255,255,0.2) !important;
-  color: white !important;
+  background: rgba(255,255,255,) !important;
+  color: rgb(0, 0, 0) !important;
   font-size: 1rem !important;
   padding: 8px 18px !important;
   border-radius: 8px !important;
@@ -392,5 +392,5 @@ body::before {
   transition: 0.3s;
 }
 .custom-button:hover {
-  background: rgba(255,255,255,0.3) !important;
+  background: rgba(0, 0, 0, 0.3) !important;
 }
