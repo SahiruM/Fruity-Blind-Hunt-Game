@@ -23,10 +23,8 @@ if (!isset($_SESSION['user_id'])) {
   <div id="preloader" class="preloader">
     <div class="preloader-bg"></div>
 
-    <!-- Bouncing Apple -->
     <img src="css/assets/apple.png" alt="Apple" class="preloader-apple">
 
-    <!-- Red Loading Bar -->
     <div class="preloader-bar">
       <div class="preloader-fill"></div>
     </div>
@@ -65,10 +63,8 @@ if (!isset($_SESSION['user_id'])) {
   
     </div>
 
-    <!-- GAME BOX -->
      
     <div class="game-box">
-         <!-- <div class="info-left">FRUIT GUESS HUNT</div> -->
       <div class="info-bar">
      
 
@@ -78,7 +74,6 @@ if (!isset($_SESSION['user_id'])) {
           <span>Timer: <span id="timer">60</span></span>
           <span>Combo: <span id="combo">1x</span></span>
           <span>Acc: <span id="accuracy">0%</span></span>
-          <!-- PERSONAL BEST (filled by JS) -->
           <?php if (isset($_SESSION['username'])): ?>
     <span id="personal-best"><?php echo $userBestScore; ?></span>
 <?php endif; ?>
@@ -108,7 +103,7 @@ if (!isset($_SESSION['user_id'])) {
     <div class="sidebar">
       <div class="tab active" data-tab="powerups">Power-Ups</div>
       <div class="tab" data-tab="leaderboard">Leaderboard</div>
-      <div class="tab" data-tab="settings">Settings</div> <!-- Fixed typo: dbut → data-tab -->
+      <div class="tab" data-tab="settings">Settings</div> 
 
       <div id="powerups-tab" class="tab-content">
         <div class="powerups">
@@ -594,7 +589,6 @@ async function unlockAchievement(id) {
 // Initialize
 loadAchievements();
 
-  /* ------------------- GLOBAL LEADERBOARD (calls server) ------------------- */
   async function fetchGlobalLeaderboard(){
     try{
       const r=await fetch('leaderboard.php?action=global', { credentials: 'include' });
@@ -608,7 +602,6 @@ loadAchievements();
   }
 
   async function saveHighScore(currentScore){
-    // NOTE: inline PHP removed. Server should validate session & user on its side.
     try{
       await fetch('leaderboard.php?action=save',{
         method:'POST',

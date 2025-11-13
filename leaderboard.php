@@ -12,7 +12,6 @@ if ($action === 'save' && isset($_SESSION['user_id'])) {
     $userId = (int)$_SESSION['user_id'];
     $username = $_SESSION['username'];
 
-    // UPSERT – MySQL 8+ or safe replace
     $sql = "INSERT INTO game_highscores (user_id, username, score)
             VALUES (:uid, :uname, :score)
             ON DUPLICATE KEY UPDATE
