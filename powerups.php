@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'connection.php'; // has $pdo
+require 'connection.php'; 
 
 header('Content-Type: application/json');
 
@@ -43,8 +43,7 @@ if ($action === 'use') {
     echo json_encode(['success' => true]);
     exit;
 }
-
-// Reset all powerups (e.g., at Game Over)
+// game over function
 if ($action === 'reset') {
     $stmt = $pdo->prepare("
         UPDATE user_powerups 

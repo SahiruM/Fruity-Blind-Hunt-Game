@@ -8,7 +8,7 @@
 .home-button {
   font-family: 'Hauntmark Regular', sans-serif;
   color: #ffffff;
-  background: rgba(255,255,255,0.15); /* glassy background */
+  background: rgba(255,255,255,0.15); 
   border: 1px solid rgba(255,255,255,0.25);
   border-radius: 20px;
   cursor: pointer;
@@ -32,7 +32,7 @@
 
 /* Hover & Active States */
 .home-button:hover {
-  background: rgba(255,255,255,0.2);
+  background: rgba(0, 195, 255, 0.55);
   transform: translateY(-3px);
   box-shadow: 0 12px 30px rgba(255,255,255,0.2);
 }
@@ -84,7 +84,7 @@
 
 /* Hover & Active */
 .top-button:hover {
-  background: rgba(255,255,255,0.2);
+  background: rgba(0, 195, 255, 0.55);
   transform: translateY(-3px);
   box-shadow: 0 12px 30px rgba(255,255,255,0.2);
 }
@@ -123,7 +123,6 @@ button.top-button span {
   display: flex;
 }
 
-/* ===== LOGOUT BUTTON (LIKE HOME BUTTON) ===== */
 .dropdown-content .home-button {
   font-family: 'Hauntmark Regular', sans-serif;
   color: #ffffff;
@@ -195,8 +194,7 @@ if(userButton){
 }
 const themeToggle = document.getElementById('theme-toggle');
 const body = document.body;
-let isDark = true; // default to dark
-
+let isDark = true; 
 themeToggle.addEventListener('click', () => {
   isDark = !isDark;
   body.classList.toggle('light-mode', !isDark);

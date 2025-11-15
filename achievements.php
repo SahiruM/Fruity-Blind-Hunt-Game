@@ -1,6 +1,6 @@
 <?php
 session_start();
-require 'connection.php'; // has $pdo
+require 'connection.php';
 
 header('Content-Type: application/json');
 
@@ -12,7 +12,6 @@ if (!isset($_SESSION['user_id'])) {
 $userId = $_SESSION['user_id'];
 $action = $_GET['action'] ?? '';
 
-// 1️⃣ Load unlocked achievements
 if ($action === 'get') {
     $stmt = $pdo->prepare("SELECT achievement_id FROM user_achievements WHERE user_id = ?");
     $stmt->execute([$userId]);
@@ -21,7 +20,6 @@ if ($action === 'get') {
     exit;
 }
 
-// 2️⃣ Unlock a new achievement
 if ($action === 'unlock') {
     $achievementId = $_POST['id'] ?? '';
     if ($achievementId === '') {

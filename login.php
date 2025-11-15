@@ -58,7 +58,6 @@ if (isset($_SESSION['login_error'])) {
     </form>
 
     <div class="social-buttons">
-      <!-- OAuth placeholders -->
     </div>
 
     <div class="signup" onclick="window.location.href='signup.php'">
@@ -67,7 +66,6 @@ if (isset($_SESSION['login_error'])) {
   </div>
 
   <script>
-    // ============== PARTICLES ==============
     const particleCount = 300;
     function createParticles() {
       // Remove old particles on refresh
@@ -86,7 +84,6 @@ if (isset($_SESSION['login_error'])) {
     }
     createParticles();
 
-    // ============== TOGGLE PASSWORD ==============
     function togglePassword() {
       const passField = document.getElementById('password');
       const toggleEye = document.getElementById('toggleEye');
@@ -114,7 +111,6 @@ if (isset($_SESSION['login_error'])) {
         const text = await response.text();
 
         if (text.trim() === 'done') {
-          // ---------- SUCCESS: Confetti + Custom SweetAlert ----------
           const end = Date.now() + 2 * 1000;
           (function frame() {
             confetti({

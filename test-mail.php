@@ -9,18 +9,17 @@ use PHPMailer\PHPMailer\SMTP;
 $mail = new PHPMailer(true);
 
 try {
-    $mail->SMTPDebug = SMTP::DEBUG_CONNECTION;  // CRITICAL: Shows low-level connection errors
-    $mail->Debugoutput = 'html';                // Nice HTML output in browser
+    $mail->SMTPDebug = SMTP::DEBUG_CONNECTION;  
+    $mail->Debugoutput = 'html';               
 
     $mail->isSMTP();
     $mail->Host       = 'smtp.gmail.com';
     $mail->SMTPAuth   = true;
     $mail->Username   = 'sahirumejitha123@gmail.com';
-    $mail->Password   = 'lgiollwxeibczgda';  // MUST be fresh 16-digit, no spaces
+    $mail->Password   = 'lgiollwxeibczgda';  
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mail->Port       = 587;
 
-    // TLS fixes (common in 2025 with strict PHP/OpenSSL)
     $mail->SMTPOptions = array(
         'ssl' => array(
             'verify_peer' => false,

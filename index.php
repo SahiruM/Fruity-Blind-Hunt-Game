@@ -12,7 +12,7 @@ require 'connection.php';
 
 </head>
 <body>
-<audio id="bg-music" src="assets/index-bg-music.mp3" loop></audio>
+<audio id="bg-music" src="css/assets/index-bg-music.mp3" loop></audio>
 
   <!-- CENTERED GAME CONTAINER -->
   <div class="game-container">

@@ -92,7 +92,7 @@ body::before {
 }
 
 .play-button:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 0, 212, 0.55);
   transform: translate(-50%, calc(-50% - 3px));
   box-shadow: 0 12px 30px rgba(255, 255, 255, 0.2),
               inset 0 0 25px rgba(255, 255, 255, 0.2);

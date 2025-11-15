@@ -6,12 +6,12 @@ function createParticles() {
   for (let i = 0; i < particleCount; i++) {
     const p = document.createElement('div');
     p.className = 'particle';
-    p.style.left = `${Math.random() * 100}vw`; // Random horizontal position
-    p.style.width = `${3 + Math.random() * 3}px`; // Random size 3-6px
+    p.style.left = `${Math.random() * 100}vw`; 
+    p.style.width = `${3 + Math.random() * 3}px`; 
     p.style.height = p.style.width;
-    p.style.background = `rgba(255, 107, 107, ${1 + Math.random() * 3})`; // Random opacity 0.3-0.7
-    p.style.animationDuration = `${10 + Math.random() * 15}s`; // Random duration 10-25s
-    p.style.animationDelay = `${Math.random() * 5}s`; // Random delay 0-5s
+    p.style.background = `rgba(255, 107, 107, ${1 + Math.random() * 3})`; 
+    p.style.animationDuration = `${10 + Math.random() * 15}s`; 
+    p.style.animationDelay = `${Math.random() * 5}s`; 
     document.body.appendChild(p);
   }
 }
@@ -112,16 +112,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const playButton = document.querySelector('.play-button');
   
 
-  const hoverSound = new Audio('assets/hover-sound.wav');
-  const clickSound = new Audio('assets/play-button-hover.wav');
+  // const hoverSound = new Audio('css/assets/hover-sound.wav');
+  const clickSound = new Audio('css/assets/play-button-hover.wav');
   
 
-  hoverSound.volume = 0.5;
   clickSound.volume = 0.7;
 
 
   playButton.addEventListener('mouseenter', () => {
-    hoverSound.currentTime = 0; 
     hoverSound.play().catch(() => {}); 
   });
 
