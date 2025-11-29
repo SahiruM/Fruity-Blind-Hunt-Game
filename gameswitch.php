@@ -33,11 +33,11 @@
                  <a href="fruity-memory-flip.php" class="how-to-play-btn">
     <div class="how-to-play-content">
        <div class="game-title2">
-      <span style="font-size: 4rem;">Fruity</span>
-      <span style="font-size: 4rem;">Memory</span>
-      <span style="font-size: 4rem;"><br>Hunt</span>
+      <span style="font-size: 4rem;">Game</span>
+      <span style="font-size: 4rem;">Mode</span>
+      <span style="font-size: 4rem;"><br>2</span>
     </div>
-      <p>Tap a fruit to guess its number (1–9). You have <strong>3 attempts</strong> per fruit. Use power-ups wisely: <strong>Reveal</strong> shows the answer, <strong>Double</strong> gives 2 tries, <strong>Freeze</strong> adds time. Solve the Banana Quiz to continue after 3 wrong guesses!</p>
+    <p>testing game</p>
     </div>
   </a>
 </div>

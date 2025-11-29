@@ -310,16 +310,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let powerUps = { reveal:1, double_guess:1, freeze:1 };
 
-  /* ------------------- AUDIO ------------------- */
-  const sounds = {
-    click: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3"),
-    correct: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"),
-    wrong: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"),
-    quiz: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-game-show-intro-331.mp3"),
-    win: new Audio("https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3")
-  };
-  Object.values(sounds).forEach(s=>{s.volume=0.5; s.preload='auto';});
-  function play(name){ if(soundEnabled && sounds[name]) sounds[name].play().catch(()=>{}); }
+
 
   /* ------------------- BANANA QUIZ ------------------- */
   async function getBananaQuiz(){
@@ -335,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
     fruitGrid.innerHTML=''; guessedFruits=[]; attemptsLeft=3; messageBox.textContent=''; guessArea.classList.add('hidden'); quizArea.classList.add('hidden'); fruitGrid.classList.remove('hidden'); activeFruitIndex=null;
     const size=round+1, total=size*size;
     fruitGrid.style.gridTemplateColumns=`repeat(${size},1fr)`;
-    fruitNumbers = Array.from({length:total},()=>Math.floor(Math.random()*9)+1);
+    fruitNumbers = Array.from({length:total},()=>Math.floor(Math.random()*3)+1);
     for(let i=0;i<total;i++){
       const slot=document.createElement('div'); slot.className='fruit-slot';
       const fruit=document.createElement('div'); fruit.className='fruit'; fruit.dataset.index=i;
