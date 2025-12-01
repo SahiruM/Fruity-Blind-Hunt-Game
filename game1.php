@@ -140,8 +140,27 @@ if (!isset($_SESSION['user_id'])) {
   </div>
 
 <button class="hint-button" id="hint-button">
-    <span>Hint</span>
+    <span>How to Play</span>
 </button>
+
+
+<div class="howtoplay-popup">
+    <div class="popup-title">How to Play</div>
+    <ol>
+        <li>Pick a fruit<br><small>Click any fruit tile on the grid to start guessing.</small></li>
+        <li>Guess the number<br><small>Each fruit hides a number (1–9). You get 3 attempts.<br>Use hints — the game tells you “Higher” or “Lower”.</small></li>
+        <li>Reveal & Score<br><small>Guess correctly to reveal the fruit, earn points, and build your combo multiplier.</small></li>
+        <li>Run out of attempts?<br><small>A Banana Quiz appears.<br>
+            ✓ Correct → bonus points, +20 seconds, and a power-up<br>
+            ✗ Wrong → Game Over</small></li>
+        <li>Power-Ups<br>
+            <small>• Reveal – Shows the fruit number<br>
+            • Double – Gives 2 guesses instead of 1<br>
+            • Freeze – Adds +15 seconds to the timer</small></li>
+        <li>Complete the grid<br><small>Reveal all fruits to finish the round and move to the next, harder level.</small></li>
+        <li>Don’t let the timer hit zero!</li>
+    </ol>
+</div>
 <script>
 const FRUIT_BACKUP = [
   { name:"Apple", fact:"Apples float in water because they are 25% air.", emoji:"apple" },
