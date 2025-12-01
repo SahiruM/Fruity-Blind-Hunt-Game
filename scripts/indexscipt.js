@@ -1,7 +1,7 @@
 // Generate particles
 const particleCount = 100;
 function createParticles() {
-  // Clear existing particles to ensure fresh start on refresh
+
   document.querySelectorAll('.particle').forEach(p => p.remove());
   for (let i = 0; i < particleCount; i++) {
     const p = document.createElement('div');

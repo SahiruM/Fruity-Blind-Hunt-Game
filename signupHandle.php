@@ -21,7 +21,6 @@ function sendOtp(string $email, string $otp): bool {
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = 587;
 
-        // Fix for old PHP/OpenSSL or strict hosts
         $mail->SMTPOptions = array(
             'ssl' => array(
                 'verify_peer' => false,

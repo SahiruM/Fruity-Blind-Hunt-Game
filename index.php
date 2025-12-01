@@ -14,7 +14,7 @@ require 'connection.php';
 <body>
 <audio id="bg-music" src="css/assets/index-bg-music.mp3" loop></audio>
 
-  <!-- CENTERED GAME CONTAINER -->
+
   <div class="game-container">
     <div class="game-title">
       <span style="font-size: 4rem;">Fruity</span>

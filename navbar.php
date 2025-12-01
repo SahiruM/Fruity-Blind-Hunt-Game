@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
-      /* ===== HOME BUTTON STYLES ===== */
+/* home button */
 .home-button {
   font-family: 'Hauntmark Regular', sans-serif;
   color: #ffffff;
@@ -101,7 +101,7 @@ button.top-button span {
   padding-right: 12px;
 }
 
-/* ===== DROPDOWN ===== */
+/* dropdown */
 .dropdown {
   position: relative;
 }

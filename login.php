@@ -18,8 +18,6 @@ if (isset($_SESSION['login_error'])) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&family=Poppins:wght@300;400;500&family=Montserrat:wght@300;400;500&family=Lora:wght@400;700&family=Raleway:wght@300;400;500&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/auth.css">
-
-  <!-- External Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 </head>
@@ -140,14 +138,12 @@ Swal.fire({
     popup: 'custom-toast'
   },
   didClose: () => {
-    // Redirect after the alert disappears
     window.location.href = 'index.php';
   }
 });
 
 
         } else {
-          // ---------- ERROR ----------
           Swal.fire({
             position: 'top',
               timer: 2000, 

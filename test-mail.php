@@ -29,7 +29,7 @@ try {
     );
 
     $mail->setFrom('sahirumejitha123@gmail.com', 'Test');
-    $mail->addAddress('sahirumejitha123@gmail.com');  // Send to yourself first
+    $mail->addAddress('sahirumejitha123@gmail.com');  
     $mail->Subject = 'SMTP Debug Test Nov 2025';
     $mail->Body    = 'If you see this, it worked!';
 

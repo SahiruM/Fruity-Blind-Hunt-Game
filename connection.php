@@ -1,5 +1,5 @@
 <?php
-// db.php
+
 $host = 'localhost';
 $db   = 'fruit_hunt';
 $user = 'root';     

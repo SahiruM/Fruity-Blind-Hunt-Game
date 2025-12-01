@@ -19,19 +19,19 @@ if (!isset($_SESSION['user_id'])) {
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/game1Styles.css">
   <style>
-    /* ---- FACT CARD (appears under the sidebar) ---- */
+
  #fact-card {
-  margin: 10px auto;           /* auto centers horizontally */
+  margin: 10px auto;           
   padding: 12px;
-  width: 97%;                  /* reduce width to 80% of container */
-  max-width: 400px;            /* optional: limit max width */
+  width: 97%;               
+  max-width: 400px;            
   background: rgba(255, 255, 255, 0);
   border-radius: 12px;
   backdrop-filter: blur(6px);
   color: #fff;
   font-size: 0.9rem;
   line-height: 1.4;
-  display: none;               /* hidden until first fact loads */
+  display: none;              
 }
 
     #fact-card img {
@@ -76,7 +76,7 @@ if (!isset($_SESSION['user_id'])) {
   </div>
 
   <div class="main-container">
-    <!-- ACHIEVEMENTS SIDEBAR -->
+
     <div class="achievements-sidebar">
       <h4 style="display: none;">Achievements</h4>
       <div id="achievements-list" class="achievements-list"></div>
@@ -110,7 +110,7 @@ if (!isset($_SESSION['user_id'])) {
       </div>
     </div>
 
-    <!-- RIGHT SIDEBAR -->
+
     <div class="sidebar">
       <div class="tab active" data-tab="powerups">Power-Ups</div>
       <div class="tab" data-tab="leaderboard">Leaderboard</div>
@@ -134,11 +134,14 @@ if (!isset($_SESSION['user_id'])) {
         <button id="theme-toggle" class="power-btn">Dark Mode</button>
       </div>
 
-      <!-- FACT CARD WILL BE INSERTED HERE -->
+
       <div id="fact-card"></div>
     </div>
   </div>
 
+<button class="hint-button" id="hint-button">
+    <span>Hint</span>
+</button>
 <script>
 const FRUIT_BACKUP = [
   { name:"Apple", fact:"Apples float in water because they are 25% air.", emoji:"apple" },
@@ -148,7 +151,6 @@ const FRUIT_BACKUP = [
   { name:"Pineapple", fact:"It takes 2 years for a pineapple to grow.", emoji:"pineapple" }
 ];
 
-/* ---- Emoji lookup (Twemoji 72×72 – fast CDN) ---- */
 const EMOJI_CDN = 'https://cdnjs.cloudflare.com/ajax/libs/twemoji/15.0.3/72x72';
 const emojiMap = {
   apple:      '1f34e',
@@ -174,11 +176,11 @@ const emojiMap = {
 };
 function getEmojiUrl(name) {
   const key = name.toLowerCase().replace(/[^a-z]/g,'');
-  const code = emojiMap[key] || emojiMap.strawberry; // fallback
+  const code = emojiMap[key] || emojiMap.strawberry; 
   return `${EMOJI_CDN}/${code}.png`;
 }
 
-/* ---- Three working APIs (no CORS, no 404) ---- */
+
 const API_SOURCES = [
   {
     name: "Fruityvice-All",
@@ -212,13 +214,13 @@ const API_SOURCES = [
   }
 ];
 
-/* ---- Try one source ---- */
+
 async function trySource(src) {
   try { return await src.fetch(); }
   catch (e) { console.warn(`[${src.name}] failed:`, e.message); return null; }
 }
 
-/* ---- Get one fact (shuffle → first success → backup) ---- */
+
 async function getFruitFact() {
   const shuffled = API_SOURCES.sort(() => Math.random() - 0.5);
   for (const src of shuffled) {
@@ -230,7 +232,7 @@ async function getFruitFact() {
   return { name: b.name, fact: b.fact, emoji: getEmojiUrl(b.name) };
 }
 
-/* ---------- CARD UPDATE (every 10 s) ---------- */
+
 const factCard = document.getElementById('fact-card');
 
 async function updateFactCard() {
@@ -243,7 +245,7 @@ async function updateFactCard() {
   factCard.style.display = 'block';
 }
 
-/* Run now + every 10 s */
+
 updateFactCard();
 setInterval(updateFactCard, 10000);
 
@@ -312,7 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-  /* ------------------- BANANA QUIZ ------------------- */
+// banana quiz
   async function getBananaQuiz(){
     try{
       const r=await fetch('https://www.sanfoh.com/uob/banana/api/random');
@@ -320,7 +322,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }catch(e){console.error(e); return null;}
   }
 
-  /* ------------------- GRID ------------------- */
+// grid 
   function generateGrid(round){
     isDoubleGuess = false;
     fruitGrid.innerHTML=''; guessedFruits=[]; attemptsLeft=3; messageBox.textContent=''; guessArea.classList.add('hidden'); quizArea.classList.add('hidden'); fruitGrid.classList.remove('hidden'); activeFruitIndex=null;
@@ -354,7 +356,7 @@ document.addEventListener("DOMContentLoaded", () => {
     timeLeft=60+(round*10); startTimer(); updatePowerups(); gameBox.classList.remove('time-warning');
   }
 
-  /* ------------------- TIMER ------------------- */
+// timer
   function startTimer(){
     clearInterval(timerId);
     timerId=setInterval(()=>{
@@ -389,7 +391,7 @@ document.addEventListener("DOMContentLoaded", () => {
     gameBox.classList.toggle('time-warning',timeLeft<=10);
   }
 
-  /* ------------------- DISPLAY HELPERS ------------------- */
+// helpers
   function updateComboDisplay(){ comboLabel.textContent=combo>1?`${combo}x`:'1x'; }
   function updateAccuracyDisplay(){ const a=totalGuesses>0?Math.round((correctGuesses/totalGuesses)*100):0; accuracyLabel.textContent=`${a}%`; }
   function updateScore(points){
@@ -408,7 +410,7 @@ document.addEventListener("DOMContentLoaded", () => {
     localStorage.setItem('fruit_powerups', JSON.stringify(powerUps));
   }
 
-  /* ------------------- POWER-UPS ------------------- */
+// powerups
   async function loadPowerups() {
     const res = await fetch('powerups.php?action=get');
     const data = await res.json();
@@ -554,7 +556,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  /* ------------------- ACHIEVEMENTS ------------------- */
+// achivements
   const achievementDefs = {
     first_guess: { name: "First Guess", desc: "Make your first correct guess" },
     combo_king: { name: "Combo King", desc: "Reach a 5x combo" },
@@ -624,7 +626,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   soundToggleBtn.onclick=()=>{ soundEnabled=!soundEnabled; soundToggleBtn.textContent=`Sound ${soundEnabled?'On':'Off'}`; };
 
-  /* ------------------- INIT ------------------- */
+
   <?php if (!isset($_SESSION['username'])): ?>
     localStorage.removeItem('fruit_powerups');
     localStorage.removeItem('fruit_achievements');
@@ -638,7 +640,7 @@ document.addEventListener("DOMContentLoaded", () => {
   fetchGlobalLeaderboard(); fetchPersonalBest();
   soundToggleBtn.textContent=`Sound ${soundEnabled?'On':'Off'}`;
 
-  /* ------------------- PARTICLES ------------------- */
+// particles
   const particleCount=100;
   function createParticles(){
     document.querySelectorAll('.particle').forEach(p=>p.remove());

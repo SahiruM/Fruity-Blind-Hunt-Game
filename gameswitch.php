@@ -21,15 +21,22 @@
       <span style="font-size: 4rem;">Fruity</span>
       <span style="font-size: 4rem;">Blind</span>
       <span style="font-size: 4rem;"><br>Hunt</span>
-    </div>
-      <p>Tap a fruit to guess its number (1–9). You have <strong>3 attempts</strong> per fruit. Use power-ups wisely: <strong>Reveal</strong> shows the answer, <strong>Double</strong> gives 2 tries, <strong>Freeze</strong> adds time. Solve the Banana Quiz to continue after 3 wrong guesses!</p>
-    </div>
+   </div>
+<p>
+  Tap any fruit to guess its hidden number (1–9). You get <strong>3 attempts</strong>. 
+  Use hints (Higher/Lower) to succeed and earn points. Power-ups help you: 
+  <strong>Reveal</strong> shows the number, <strong>Double</strong> gives 2 extra tries, 
+  and <strong>Freeze</strong> adds more time. If you miss all 3 attempts, 
+  a Banana Quiz appears, answer correctly to continue the game!
+</p>
+</div>
+
   </a>
 </div>
 
 
 
-          <div class="game-box">
+          <!-- <div class="game-box">
                  <a href="fruity-memory-flip.php" class="how-to-play-btn">
     <div class="how-to-play-content">
        <div class="game-title2">
@@ -41,11 +48,11 @@
     </div>
   </a>
 </div>
-      </div>
+      </div> -->
 
 
 <script>
-     // Generate particles
+     // particles
       const particleCount = 300;
       function createParticles() {
         document.querySelectorAll('.particle').forEach(p => p.remove());
@@ -62,7 +69,7 @@
         }
       }
 
-      // Call createParticles on load
+
       createParticles();
 
 
